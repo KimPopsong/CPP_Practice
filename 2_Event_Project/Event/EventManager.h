@@ -7,6 +7,9 @@
 #pragma once
 #endif
 
+#include <functional>
+#include <map>
+
 #include "Event.h"
 
 ////////////////////////////////////////////////////////////////
@@ -35,7 +38,7 @@ namespace Idis {
         /**
          소멸자.
          */
-        virtual ~EventManager();
+        virtual ~EventManager() = default;
         //@}
 
         /**
@@ -43,9 +46,11 @@ namespace Idis {
         */
         //@{
     private:
+        int _nextSubscriptionId = 1;
+        std::map<EventType, std::map<int, std::function<void(const Event&)>>> _callbacks;
     public:
-        int subscribe();
-        void unsubscribe();
+        int subscribe(EventType eventType, std::function<void(const Event&)> callback);
+        void unsubscribe(EventType eventType, int subscriptionId);
         void emit(const Event& event);
         //@}
     };

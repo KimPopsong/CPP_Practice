@@ -1,0 +1,10 @@
+#include "Camera.h"
+#include "EventManager.h"
+
+////////////////////////////////////////////////////////////////
+
+using namespace Idis;
+
+
+// <EOF>
+

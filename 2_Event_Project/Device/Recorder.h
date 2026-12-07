@@ -7,6 +7,11 @@
 #pragma once
 #endif
 
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <set>
+
 ////////////////////////////////////////////////////////////////
 
 /**
@@ -19,6 +24,32 @@ namespace Idis {
 
     class Recorder
     {
+        /**
+         @name 생성 및 소멸.
+         */
+        //@{
+    public:
+        /**
+         기본 생성자.
+         */
+        Recorder();
+
+        /**
+         소멸자.
+         */
+        virtual ~Recorder() = default;
+        //@}
+
+        /**
+        @name 속성.
+        */
+        //@{
+    private:
+        std::map<std::int64_t, std::set<std::string>> _recordingCameras;
+    public:
+        void startRecording(std::int64_t cameraId, std::string recordReason);
+        void endRecording(std::int64_t cameraId, std::string recordReason);
+        //@}
     };
 
 } // end of Idis

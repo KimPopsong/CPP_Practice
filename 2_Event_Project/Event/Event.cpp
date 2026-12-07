@@ -12,7 +12,7 @@ Event::Event(int64_t cameraId, EventType eventType)
     _timestamp = std::chrono::system_clock::now();
 }
 
-EventType Event::getEventType()
+EventType Event::getEventType() const
 {
     return _eventType;
 }

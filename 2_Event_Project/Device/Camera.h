@@ -7,6 +7,8 @@
 #pragma once
 #endif
 
+#include <cstdint>
+
 ////////////////////////////////////////////////////////////////
 
 /**
@@ -19,6 +21,30 @@ namespace Idis {
 
     class Camera
     {
+        /**
+        @name 생성 및 소멸.
+        */
+        //@{
+    public:
+        /**
+         기본 생성자.
+         */
+        Camera() = delete;
+
+        /**
+         소멸자.
+         */
+        virtual ~Camera() = default;
+        //@}
+
+        /**
+        @name 속성.
+        */
+        //@{
+    private:
+        std::int64_t _cameraId;
+    public:
+        //@}
     };
 
 } // end of Idis

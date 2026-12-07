@@ -45,7 +45,7 @@ namespace Idis {
         /**
          소멸자.
          */
-        virtual ~Event();
+        virtual ~Event() = default;
         //@}
 
         /**
@@ -57,7 +57,7 @@ namespace Idis {
         EventType _eventType;
         std::chrono::system_clock::time_point _timestamp;
     public:
-        EventType getEventType();
+        EventType getEventType() const;
         //@}
     };
 

@@ -28,6 +28,7 @@ namespace Idis {
 
     class App
     {
+
         /**
          @name 생성 및 소멸.
          */
@@ -41,7 +42,7 @@ namespace Idis {
         /**
          소멸자.
          */
-        virtual ~App();
+        virtual ~App() = default;
         //@}
 
         /**
