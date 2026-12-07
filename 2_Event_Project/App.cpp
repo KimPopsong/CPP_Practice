@@ -21,9 +21,11 @@ App::App()
         [this](const Event& event) {
             const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
 
-            for (const auto& camera : _cameras) {
-                _recorder.startRecording(camera.first, eventKey);
-            }
+            // for (const auto& camera : _cameras) {
+            //     _recorder.startRecording(camera.first, eventKey);
+            // }
+
+            _recorder.startRecording(event.getCameraId(), eventKey);
         });
 
     _eventManager.subscribe(
@@ -31,9 +33,11 @@ App::App()
         [this](const Event& event) {
             const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
 
-            for (const auto& camera : _cameras) {
-                _recorder.endRecording(camera.first, eventKey);
-            }
+            // for (const auto& camera : _cameras) {
+            //     _recorder.endRecording(camera.first, eventKey);
+            // }
+
+            _recorder.endRecording(event.getCameraId(), eventKey);
         });
 
     _eventManager.subscribeAll([this](const Idis::Event& event) {
@@ -44,6 +48,7 @@ App::App()
 void App::run()
 {
     receiveEvent(Idis::Event(3, Idis::EventType::MOTION_DETECTED));
+    receiveEvent(Idis::Event(4, Idis::EventType::MOTION_DETECTED));
     receiveEvent(Idis::Event(5, Idis::EventType::MOTION_DETECTED));
 
     receiveEvent(Idis::Event(3, Idis::EventType::MOTION_ENDED));
