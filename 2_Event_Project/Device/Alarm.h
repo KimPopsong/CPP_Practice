@@ -7,6 +7,11 @@
 #pragma once
 #endif
 
+#include <cstdint>
+#include <set>
+
+#include "Event.h"
+
 ////////////////////////////////////////////////////////////////
 
 /**
@@ -19,8 +24,37 @@ namespace Idis {
 
     class Alarm
     {
+        /**
+        @name 생성 및 소멸.
+        */
+        //@{
+    public:
+        /**
+         기본 생성자.
+         */
+        Alarm();
+
+        Alarm(std::int64_t alarmId);
+
+        /**
+         소멸자.
+         */
+        virtual ~Alarm() = default;
+        //@}
+
+        /**
+        @name 속성.
+        */
+        //@{
+    private:
+        std::int64_t _alarmId;
+        std::set<EventType> _activeReasons;
+    public:
+        void activate(EventType eventType);
+        void stop(EventType eventType);
+        //@}
     };
-    
+
 } // end of Idis
 
 ////////////////////////////////////////////////////////////////

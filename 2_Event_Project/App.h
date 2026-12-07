@@ -55,7 +55,7 @@ namespace Idis {
         EventManager _eventManager;
         std::map<int, Camera> _cameras;
         Recorder _recorder;
-        Alarm _alarm;
+        std::map<int, Alarm> _alarms;
         Logger _logger;
     public:
         void run();

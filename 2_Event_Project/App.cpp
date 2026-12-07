@@ -8,11 +8,12 @@ App::App()
     : _eventManager()
     , _cameras()
     , _recorder()
-    , _alarm()
+    , _alarms()
     , _logger()
 {
     for (int i = 1; i <= 8; i++) {
         _cameras.try_emplace(i, i);
+        _alarms.try_emplace(i, i);
     }
 
     _eventManager.subscribe(
