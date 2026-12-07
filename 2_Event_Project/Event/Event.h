@@ -53,11 +53,12 @@ namespace Idis {
         */
         //@{
     private:
-        int64_t _cameraId;
+        std::int64_t _cameraId;
         EventType _eventType;
         std::chrono::system_clock::time_point _timestamp;
     public:
         EventType getEventType() const;
+        std::int64_t getCameraId() const;
         //@}
     };
 

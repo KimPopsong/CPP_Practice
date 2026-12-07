@@ -17,6 +17,11 @@ EventType Event::getEventType() const
     return _eventType;
 }
 
+std::int64_t Event::getCameraId() const
+{
+    return _cameraId;
+}
+
 
 // <EOF>
 

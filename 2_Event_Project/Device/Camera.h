@@ -29,7 +29,9 @@ namespace Idis {
         /**
          기본 생성자.
          */
-        Camera() = delete;
+        Camera();
+
+        Camera(std::int64_t cameraId);
 
         /**
          소멸자.
@@ -44,6 +46,7 @@ namespace Idis {
     private:
         std::int64_t _cameraId;
     public:
+        std::int64_t getCameraId();
         //@}
     };
 
