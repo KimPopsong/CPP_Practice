@@ -25,6 +25,6 @@ BraceWrapping:
   AfterStruct: true
   AfterUnion: true
   BeforeCatch: false
-  BeforeElse: false
+  BeforeElse: true # 조건문은 붙여쓰기
   BeforeLambdaBody: false
 AllowShortFunctionsOnASingleLine: None
