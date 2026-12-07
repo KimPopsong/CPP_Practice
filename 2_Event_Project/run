@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || exit 1
+
+program=event_project
+case "$(uname -s)" in
+    MINGW*|MSYS*|CYGWIN*) program=event_project.exe ;;
+esac
+
+build_dir=$(mktemp -d) || exit 1
+executable="$build_dir/$program"
+trap 'rm -f -- "$executable"; rmdir -- "$build_dir"' EXIT
+
+g++ -std=c++17 -Wall -Wextra -Wpedantic -pthread -IDevice -IEvent \
+    ./*.cpp Device/*.cpp Event/*.cpp -o "$executable" &&
+    "$executable"
