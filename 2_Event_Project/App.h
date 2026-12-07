@@ -8,12 +8,14 @@
 #endif
 
 #include <map>
+#include <thread>
+#include <vector>
 
 #include "Alarm.h"
 #include "Camera.h"
-#include "Display.h"
 #include "Event.h"
 #include "EventManager.h"
+#include "Logger.h"
 #include "Recorder.h"
 
 ////////////////////////////////////////////////////////////////
@@ -50,11 +52,11 @@ namespace Idis {
         */
         //@{
     private:
-        std::map<int, Camera> _cameras;
         EventManager _eventManager;
+        std::map<int, Camera> _cameras;
         Recorder _recorder;
         Alarm _alarm;
-        Display _display;
+        Logger _logger;
     public:
         void run();
         void receiveEvent(const Event& event);

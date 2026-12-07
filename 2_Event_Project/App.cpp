@@ -5,16 +5,44 @@
 using namespace Idis;
 
 App::App()
-    : _cameras()
-    , _eventManager()
+    : _eventManager()
+    , _cameras()
     , _recorder()
     , _alarm()
-    , _display()
+    , _logger()
 {
+    for (int i = 1; i <= 8; i++) {
+        _cameras.try_emplace(i, i);
+    }
+
+    _eventManager.subscribe(
+        EventType::MOTION_DETECTED,
+        [this](const Event& event) {
+            const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
+
+            for (const auto& camera : _cameras) {
+                _recorder.startRecording(camera.first, eventKey);
+            }
+        });
+
+    _eventManager.subscribe(
+        EventType::MOTION_ENDED,
+        [this](const Event& event) {
+            const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
+
+            for (const auto& camera : _cameras) {
+                _recorder.endRecording(camera.first, eventKey);
+            }
+        });
 }
 
 void App::run()
 {
+    receiveEvent(Idis::Event(3, Idis::EventType::MOTION_DETECTED));
+    receiveEvent(Idis::Event(5, Idis::EventType::MOTION_DETECTED));
+
+    receiveEvent(Idis::Event(3, Idis::EventType::MOTION_ENDED));
+    receiveEvent(Idis::Event(5, Idis::EventType::MOTION_ENDED));
 }
 
 void App::receiveEvent(const Event& event)
