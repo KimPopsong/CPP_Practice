@@ -1,12 +1,68 @@
 #include "Logger.h"
 
+#include <chrono>
+#include <ctime>
+#include <iomanip>
+
 ////////////////////////////////////////////////////////////////
 
 using namespace Idis;
 
-Logger::Logger(Event& event)
-    : _loggerMutexKey()
+/**
+@namespace unnamed
+
+익명 네임스페이스.
+충돌 방지와 캡슐화 및 내부 구현 은닉 목적.
+*/
+
+namespace {
+
+    std::string convertToEventName(const EventType& eventType)
+    {
+        switch (eventType) {
+        case EventType::CONNECTED:
+            return "CONNECTED";
+        case EventType::DISCONNECTED:
+            return "DISCONNECTED";
+        case EventType::MOTION_DETECTED:
+            return "MOTION_DETECTED";
+        case EventType::MOTION_ENDED:
+            return "MOTION_ENDED";
+        case EventType::VIDEO_LOSS:
+            return "VIDEO_LOSS";
+        case EventType::VIDEO_RECOVERED:
+            return "VIDEO_RECOVERED";
+        }
+
+        return "UNKNOWN";
+    }
+
+} // end of unnamed
+
+Logger::Logger()
+    : _file("event.log", std::ios::out | std::ios::trunc)
+    , _loggerMutexKey()
 {
+    if (!_file) {
+        throw std::runtime_error("event.log 파일을 열 수 없습니다.");
+    }
+}
+
+void Logger::writeLog(const Event& event)
+{
+    const std::lock_guard<std::mutex> lock(_loggerMutexKey);
+
+    const std::time_t timestamp = std::chrono::system_clock::to_time_t(event.getTimestamp());
+    const std::tm *localTime = std::localtime(&timestamp);
+
+    if (localTime != nullptr) {
+        _file << std::put_time(localTime, "%Y-%m-%d %H:%M:%S");
+    }
+    else {
+        _file << "시간 변환 실패";
+    }
+
+    _file << " " << event.getCameraId() << "번 카메라 " << convertToEventName(event.getEventType()) << " 이벤트 발생" << std::endl;
 }
 
 

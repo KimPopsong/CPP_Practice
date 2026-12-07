@@ -32,9 +32,7 @@ namespace Idis {
         /**
          기본 생성자.
          */
-        Logger() = delete;
-
-        Logger(Event& event);
+        Logger();
 
         /**
          소멸자.
@@ -47,8 +45,10 @@ namespace Idis {
         */
         //@{
     private:
+        std::ofstream _file;
         std::mutex _loggerMutexKey;
     public:
+        void writeLog(const Event& event);
         //@}
     };
 
