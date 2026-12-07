@@ -7,6 +7,7 @@ using namespace Idis;
 EventManager::EventManager()
     : _nextSubscriptionId(1)
     , _callbacks()
+    , _allCallbacks()
 {
 }
 
@@ -19,6 +20,10 @@ int EventManager::subscribe(EventType eventType, std::function<void(const Event&
     return id;
 }
 
+int EventManager::subscribeAll(std::function<void(const Event&)> callback)
+{
+}
+
 void EventManager::unsubscribe(EventType eventType, int subscriptionId)
 {
     const auto eventCallbacks = _callbacks.find(eventType);
@@ -28,8 +33,17 @@ void EventManager::unsubscribe(EventType eventType, int subscriptionId)
     }
 }
 
+void EventManager::unsubscribeAll(int subscriptionId)
+{
+    _allCallbacks.erase(subscriptionId);
+}
+
 void EventManager::emit(const Event& event)
 {
+    for (const auto& subscription : _allCallbacks) {
+        subscription.second(event);
+    }
+
     const auto eventCallbacks = _callbacks.find(event.getEventType());
 
     if (eventCallbacks == _callbacks.end()) {
