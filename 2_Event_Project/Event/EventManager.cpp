@@ -22,6 +22,11 @@ int EventManager::subscribe(EventType eventType, std::function<void(const Event&
 
 int EventManager::subscribeAll(std::function<void(const Event&)> callback)
 {
+    int id = _nextSubscriptionId++;
+
+    _allCallbacks.emplace(id, callback);
+
+    return id;
 }
 
 void EventManager::unsubscribe(EventType eventType, int subscriptionId)
