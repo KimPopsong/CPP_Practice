@@ -34,6 +34,10 @@ App::App()
                 _recorder.endRecording(camera.first, eventKey);
             }
         });
+
+    _eventManager.subscribeAll([this](const Idis::Event& event) {
+        _logger.writeLog(event);
+    });
 }
 
 void App::run()
