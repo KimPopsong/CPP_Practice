@@ -22,6 +22,11 @@ std::int64_t Event::getCameraId() const
     return _cameraId;
 }
 
+std::chrono::system_clock::time_point Event::getTimestamp() const
+{
+    return _timestamp;
+}
+
 
 // <EOF>
 

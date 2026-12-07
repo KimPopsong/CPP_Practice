@@ -59,6 +59,7 @@ namespace Idis {
     public:
         EventType getEventType() const;
         std::int64_t getCameraId() const;
+        std::chrono::system_clock::time_point getTimestamp() const;
         //@}
     };
 
