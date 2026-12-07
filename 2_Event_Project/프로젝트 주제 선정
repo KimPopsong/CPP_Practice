@@ -49,7 +49,7 @@
             │   ├── EventManager.h
             │   └── EventManager.cpp
             │
-            ├── device/
+            └── device/
                  ├── Camera.h
                  └── Camera.cpp
                  ├── Recorder.h
