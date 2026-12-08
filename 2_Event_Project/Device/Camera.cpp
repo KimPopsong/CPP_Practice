@@ -46,6 +46,26 @@ void Camera::simulateMotionEnded() const
     notifyEvent(EventType::MOTION_ENDED);
 }
 
+void Camera::simulateVideoLoss() const
+{
+    notifyEvent(EventType::VIDEO_LOSS);
+}
+
+void Camera::simulateVideoRecovered() const
+{
+    notifyEvent(EventType::VIDEO_RECOVERED);
+}
+
+void Camera::simulateVideoBlind() const
+{
+    notifyEvent(EventType::VIDEO_BLIND);
+}
+
+void Camera::simulateVideoUnblind() const
+{
+    notifyEvent(EventType::VIDEO_UNBLIND);
+}
+
 
 // <EOF>
 

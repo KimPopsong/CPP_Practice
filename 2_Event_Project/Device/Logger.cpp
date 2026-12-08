@@ -20,10 +20,6 @@ namespace {
     std::string convertToEventName(const EventType& eventType)
     {
         switch (eventType) {
-        case EventType::CONNECTED:
-            return "CONNECTED";
-        case EventType::DISCONNECTED:
-            return "DISCONNECTED";
         case EventType::MOTION_DETECTED:
             return "MOTION_DETECTED";
         case EventType::MOTION_ENDED:
@@ -32,6 +28,10 @@ namespace {
             return "VIDEO_LOSS";
         case EventType::VIDEO_RECOVERED:
             return "VIDEO_RECOVERED";
+        case EventType::VIDEO_BLIND:
+            return "VIDEO_BLIND";
+        case EventType::VIDEO_UNBLIND:
+            return "VIDEO_UNBLIND";
         }
 
         return "UNKNOWN";

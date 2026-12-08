@@ -69,6 +69,58 @@ App::App()
             }
         });
 
+    _eventManager.subscribe(
+        EventType::VIDEO_LOSS,
+        [this](const Event& event) {
+            const std::string eventKey = "VIDEO : camera-" + std::to_string(event.getCameraId());
+
+            const auto alarm = _alarms.find(event.getCameraId());
+            if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
+                _logger.writeAlarmLog(event, true);
+            }
+        });
+
+    _eventManager.subscribe(
+        EventType::VIDEO_RECOVERED,
+        [this](const Event& event) {
+            const std::string eventKey = "VIDEO : camera-" + std::to_string(event.getCameraId());
+
+            const auto alarm = _alarms.find(event.getCameraId());
+            if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
+                _logger.writeAlarmLog(event, false);
+            }
+        });
+
+    _eventManager.subscribe(
+        EventType::VIDEO_BLIND,
+        [this](const Event& event) {
+            const std::string eventKey = "BLIND : camera-" + std::to_string(event.getCameraId());
+
+            for (auto camera : _cameras) {
+                _recorder.startRecording(camera.first, eventKey);
+            }
+
+            const auto alarm = _alarms.find(event.getCameraId());
+            if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
+                _logger.writeAlarmLog(event, true);
+            }
+        });
+
+    _eventManager.subscribe(
+        EventType::VIDEO_UNBLIND,
+        [this](const Event& event) {
+            const std::string eventKey = "BLIND : camera-" + std::to_string(event.getCameraId());
+
+            for (auto camera : _cameras) {
+                _recorder.endRecording(camera.first, eventKey);
+            }
+
+            const auto alarm = _alarms.find(event.getCameraId());
+            if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
+                _logger.writeAlarmLog(event, false);
+            }
+        });
+
     _eventManager.subscribeAll([this](const Idis::Event& event) {
         _logger.writeRecordingLog(event);
     });
@@ -102,14 +154,17 @@ void App::run()
             _cameras.at(camera).simulateMotionEnded();
             break;
         case 3:
-        // CONNECTED,
+            _cameras.at(camera).simulateVideoLoss();
+            break;
         case 4:
-
-        //      DISCONNECTED,
+            _cameras.at(camera).simulateVideoRecovered();
+            break;
         case 5:
-            // VIDEO_LOSS,
+            _cameras.at(camera).simulateVideoBlind();
+            break;
         case 6:
-            // VIDEO_RECOVERED
+            _cameras.at(camera).simulateVideoUnblind();
+            break;
         default:
             break;
         }

@@ -64,12 +64,12 @@ namespace Idis {
     };
 
     enum class EventType {
-        CONNECTED,
-        DISCONNECTED,
         MOTION_DETECTED,
         MOTION_ENDED,
         VIDEO_LOSS,
-        VIDEO_RECOVERED
+        VIDEO_RECOVERED,
+        VIDEO_BLIND,
+        VIDEO_UNBLIND
     };
 
 } // end of Idis

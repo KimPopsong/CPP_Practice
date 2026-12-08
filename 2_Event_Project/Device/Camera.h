@@ -55,6 +55,10 @@ namespace Idis {
         void setEventCallback(std::function<void(const Event&)> callback);
         void simulateMotionDetected() const;
         void simulateMotionEnded() const;
+        void simulateVideoLoss() const;
+        void simulateVideoRecovered() const;
+        void simulateVideoBlind() const;
+        void simulateVideoUnblind() const;
         //@}
     };
 
