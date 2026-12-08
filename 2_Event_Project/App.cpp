@@ -40,100 +40,89 @@ App::App()
         auto camera = _cameras.try_emplace(i, i).first;
         _alarms.try_emplace(i, i);
 
-        camera->second.setEventCallback(
-            [this](const Event& event) {
-                receiveEvent(event);
-            });
+        camera->second.setEventCallback([this](const Event& event) { receiveEvent(event); });
     }
 
-    _eventManager.subscribe(
-        EventType::MOTION_DETECTED,
-        [this](const Event& event) {
-            const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
-            _recorder.startRecording(event.getCameraId(), eventKey);
-        });
-
-    _motionDetectedSubscriptionId = _eventManager.subscribe(
-        EventType::MOTION_DETECTED,
-        [this](const Event& event) {
-            const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
-            const auto alarm = _alarms.find(event.getCameraId());
-            if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
-                _logger.writeAlarmLog(event, true);
-            }
-        });
-
-    _eventManager.subscribe(
-        EventType::MOTION_ENDED,
-        [this](const Event& event) {
-            const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
-            _recorder.endRecording(event.getCameraId(), eventKey);
-
-            const auto alarm = _alarms.find(event.getCameraId());
-            if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
-                _logger.writeAlarmLog(event, false);
-            }
-        });
-
-    _eventManager.subscribe(
-        EventType::VIDEO_LOSS,
-        [this](const Event& event) {
-            const std::string eventKey = "VIDEO : camera-" + std::to_string(event.getCameraId());
-
-            const auto alarm = _alarms.find(event.getCameraId());
-            if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
-                _logger.writeAlarmLog(event, true);
-            }
-        });
-
-    _eventManager.subscribe(
-        EventType::VIDEO_RECOVERED,
-        [this](const Event& event) {
-            const std::string eventKey = "VIDEO : camera-" + std::to_string(event.getCameraId());
-
-            const auto alarm = _alarms.find(event.getCameraId());
-            if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
-                _logger.writeAlarmLog(event, false);
-            }
-        });
-
-    _eventManager.subscribe(
-        EventType::VIDEO_BLIND,
-        [this](const Event& event) {
-            const std::string eventKey = "BLIND : camera-" + std::to_string(event.getCameraId());
-
-            for (const auto& camera : _cameras) {
-                _recorder.startRecording(camera.first, eventKey);
-            }
-
-            const auto alarm = _alarms.find(event.getCameraId());
-            if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
-                _logger.writeAlarmLog(event, true);
-            }
-        });
-
-    _eventManager.subscribe(
-        EventType::VIDEO_UNBLIND,
-        [this](const Event& event) {
-            const std::string eventKey = "BLIND : camera-" + std::to_string(event.getCameraId());
-
-            for (const auto& camera : _cameras) {
-                _recorder.endRecording(camera.first, eventKey);
-            }
-
-            const auto alarm = _alarms.find(event.getCameraId());
-            if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
-                _logger.writeAlarmLog(event, false);
-            }
-        });
-
-    _eventManager.subscribeAll([this](const Idis::Event& event) {
-        _logger.writeCameraLog(event);
+    _eventManager.subscribe(EventType::MOTION_DETECTED, [this](const Event& event) {
+        const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
+        _recorder.startRecording(event.getCameraId(), eventKey);
     });
+
+    _motionDetectedSubscriptionId = _eventManager.subscribe(EventType::MOTION_DETECTED, [this](const Event& event) {
+        const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
+        const auto alarm = _alarms.find(event.getCameraId());
+        if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
+            _logger.writeAlarmLog(event, true);
+        }
+    });
+
+    _eventManager.subscribe(EventType::MOTION_ENDED, [this](const Event& event) {
+        const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
+        _recorder.endRecording(event.getCameraId(), eventKey);
+    });
+
+    _eventManager.subscribe(EventType::MOTION_ENDED, [this](const Event& event) {
+        const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
+
+        const auto alarm = _alarms.find(event.getCameraId());
+        if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
+            _logger.writeAlarmLog(event, false);
+        }
+    });
+
+    _eventManager.subscribe(EventType::VIDEO_LOSS, [this](const Event& event) {
+        const std::string eventKey = "VIDEO : camera-" + std::to_string(event.getCameraId());
+
+        const auto alarm = _alarms.find(event.getCameraId());
+        if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
+            _logger.writeAlarmLog(event, true);
+        }
+    });
+
+    _eventManager.subscribe(EventType::VIDEO_RECOVERED, [this](const Event& event) {
+        const std::string eventKey = "VIDEO : camera-" + std::to_string(event.getCameraId());
+
+        const auto alarm = _alarms.find(event.getCameraId());
+        if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
+            _logger.writeAlarmLog(event, false);
+        }
+    });
+
+    _eventManager.subscribe(EventType::VIDEO_BLIND, [this](const Event& event) {
+        const std::string eventKey = "BLIND : camera-" + std::to_string(event.getCameraId());
+
+        for (const auto& camera : _cameras) {
+            _recorder.startRecording(camera.first, eventKey);
+        }
+
+        const auto alarm = _alarms.find(event.getCameraId());
+        if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
+            _logger.writeAlarmLog(event, true);
+        }
+    });
+
+    _eventManager.subscribe(EventType::VIDEO_UNBLIND, [this](const Event& event) {
+        const std::string eventKey = "BLIND : camera-" + std::to_string(event.getCameraId());
+
+        for (const auto& camera : _cameras) {
+            _recorder.endRecording(camera.first, eventKey);
+        }
+
+        const auto alarm = _alarms.find(event.getCameraId());
+        if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
+            _logger.writeAlarmLog(event, false);
+        }
+    });
+
+    _eventManager.subscribeAll([this](const Idis::Event& event) { _logger.writeCameraLog(event); });
 }
 
 void App::run()
 {
+    std::cout << "직접 호출 여부 선택" << std::endl;
+    std::cout << "1 : 직접 호출 / 2 : 콜백 호출 / 선택 : ";
+    std::cin >> _isDirect;
+
     do {
         int cameraId = 0;
         std::cout << "카메라 선택 : ";
@@ -187,8 +176,12 @@ void App::run()
 
 void App::receiveEvent(const Event& event)
 {
-    _directEventHander.handleEvent(event); // 직접 호출
-    // _eventManager.emit(event);  // 콜백
+    if (_isDirect == 1) {
+        _directEventHander.handleEvent(event); // 직접 호출
+    }
+    else {
+        _eventManager.emit(event); // 콜백
+    }
 }
 
 
