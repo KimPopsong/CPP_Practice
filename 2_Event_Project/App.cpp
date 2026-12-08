@@ -34,6 +34,7 @@ App::App()
     , _recorder()
     , _alarms()
     , _logger()
+    , _directEventHander(_recorder, _cameras, _alarms, _logger)
 {
     for (int i = 1; i <= 8; i++) {
         auto camera = _cameras.try_emplace(i, i).first;
@@ -186,7 +187,8 @@ void App::run()
 
 void App::receiveEvent(const Event& event)
 {
-    _eventManager.emit(event);
+    _directEventHander.handleEvent(event); // 직접 호출
+    // _eventManager.emit(event);  // 콜백
 }
 
 

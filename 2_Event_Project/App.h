@@ -13,6 +13,7 @@
 
 #include "Alarm.h"
 #include "Camera.h"
+#include "DirectEventHander.h"
 #include "Event.h"
 #include "EventManager.h"
 #include "Logger.h"
@@ -57,6 +58,7 @@ namespace Idis {
         Recorder _recorder;
         std::map<int, Alarm> _alarms;
         Logger _logger;
+        DirectEventHandler _directEventHander;
 
         int _motionDetectedSubscriptionId = 0; // 임시 사용
     public:
