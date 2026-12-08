@@ -12,8 +12,13 @@ App::App()
     , _logger()
 {
     for (int i = 1; i <= 8; i++) {
-        _cameras.try_emplace(i, i);
+        auto camera = _cameras.try_emplace(i, i).first;
         _alarms.try_emplace(i, i);
+
+        camera->second.setEventCallback(
+            [this](const Event& event) {
+                receiveEvent(event);
+            });
     }
 
     _eventManager.subscribe(
