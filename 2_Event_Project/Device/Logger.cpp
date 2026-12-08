@@ -65,6 +65,23 @@ void Logger::writeRecordingLog(const Event& event)
     _file << " " << event.getCameraId() << "번 카메라 " << convertToEventName(event.getEventType()) << " 이벤트 발생" << std::endl;
 }
 
+void Logger::writeAlarmLog(const Event& event, bool isTurnedOnOff)
+{
+    const std::lock_guard<std::mutex> lock(_loggerMutexKey);
+
+    const std::time_t timestamp = std::chrono::system_clock::to_time_t(event.getTimestamp());
+    const std::tm *localTime = std::localtime(&timestamp);
+
+    if (localTime != nullptr) {
+        _file << std::put_time(localTime, "%Y-%m-%d %H:%M:%S");
+    }
+    else {
+        _file << "시간 변환 실패";
+    }
+
+    _file << " " << event.getCameraId() << "번 알람 " << (isTurnedOnOff ? "시작" : "종료") << std::endl;
+}
+
 
 // <EOF>
 

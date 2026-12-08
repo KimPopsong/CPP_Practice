@@ -52,8 +52,8 @@ namespace Idis {
         std::int64_t _alarmId;
         std::set<std::string> _activeReasons;
     public:
-        void activate(std::string activeReason);
-        void stop(std::string activeReason);
+        bool activate(std::string activeReason);
+        bool stop(std::string activeReason);
         //@}
     };
 

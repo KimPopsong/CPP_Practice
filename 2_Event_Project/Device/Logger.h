@@ -49,6 +49,7 @@ namespace Idis {
         std::mutex _loggerMutexKey;
     public:
         void writeRecordingLog(const Event& event);
+        void writeAlarmLog(const Event& event, bool isTurnedOnOff);
         //@}
     };
 

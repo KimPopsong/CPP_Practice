@@ -52,8 +52,8 @@ App::App()
             _recorder.startRecording(event.getCameraId(), eventKey);
 
             const auto alarm = _alarms.find(event.getCameraId());
-            if (alarm != _alarms.end()) {
-                alarm->second.activate(eventKey);
+            if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
+                _logger.writeAlarmLog(event, true);
             }
         });
 
@@ -64,8 +64,8 @@ App::App()
             _recorder.endRecording(event.getCameraId(), eventKey);
 
             const auto alarm = _alarms.find(event.getCameraId());
-            if (alarm != _alarms.end()) {
-                alarm->second.stop(eventKey);
+            if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {
+                _logger.writeAlarmLog(event, false);
             }
         });
 
