@@ -57,6 +57,8 @@ namespace Idis {
         Recorder _recorder;
         std::map<int, Alarm> _alarms;
         Logger _logger;
+
+        int _tempId = 0;
     public:
         void run();
         void receiveEvent(const Event& event);

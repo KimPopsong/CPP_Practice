@@ -46,7 +46,7 @@ namespace Idis {
         */
         //@{
     private:
-        int _nextSubscriptionId = 1;
+        int _nextSubscriptionId = 0;
         std::map<EventType, std::map<int, std::function<void(const Event&)>>> _callbacks;
         std::map<int, std::function<void(const Event&)>> _allCallbacks;
     public:

@@ -50,7 +50,12 @@ App::App()
         [this](const Event& event) {
             const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
             _recorder.startRecording(event.getCameraId(), eventKey);
+        });
 
+    _tempId = _eventManager.subscribe(
+        EventType::MOTION_DETECTED,
+        [this](const Event& event) {
+            const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
             const auto alarm = _alarms.find(event.getCameraId());
             if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
                 _logger.writeAlarmLog(event, true);
@@ -146,6 +151,8 @@ void App::run()
 
         // std::cout << "카메라 : " << camera << " 이벤트 : " << event << std::endl;
 
+        // TODO 스레드 여러 개 -> 각 스레드 별 랜덤 카메라에 이벤트 생성 -> N초 후 이벤트 종료
+
         switch (event) {
         case 1:
             _cameras.at(cameraId).simulateMotionDetected();
@@ -164,6 +171,10 @@ void App::run()
             break;
         case 6:
             _cameras.at(cameraId).simulateVideoUnblind();
+            break;
+        case 7:
+            std::cout << "모션 이벤트 알람 구독 해제" << std::endl;
+            _eventManager.unsubscribe(EventType::MOTION_DETECTED, _tempId);
             break;
         default:
             break;
