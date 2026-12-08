@@ -7,8 +7,9 @@ KeepEmptyLines:
   AtEndOfFile: true
 AccessModifierOffset: -4
 EmptyLineBeforeAccessModifier: Never
-ColumnLimit: 0
+ColumnLimit: 160
 DerivePointerAlignment: false
+PointerAlignment: Left
 ReferenceAlignment: Left
 BreakConstructorInitializers: BeforeComma
 PackConstructorInitializers: Never
@@ -24,7 +25,7 @@ BraceWrapping:
   AfterObjCDeclaration: true
   AfterStruct: true
   AfterUnion: true
-  BeforeCatch: false
+  BeforeCatch: true
   BeforeElse: true # 조건문은 붙여쓰기
   BeforeLambdaBody: false
 AllowShortFunctionsOnASingleLine: None
