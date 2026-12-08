@@ -52,7 +52,7 @@ App::App()
             _recorder.startRecording(event.getCameraId(), eventKey);
         });
 
-    _tempId = _eventManager.subscribe(
+    _motionDetectedSubscriptionId = _eventManager.subscribe(
         EventType::MOTION_DETECTED,
         [this](const Event& event) {
             const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
@@ -174,7 +174,7 @@ void App::run()
             break;
         case 7:
             std::cout << "모션 이벤트 알람 구독 해제" << std::endl;
-            _eventManager.unsubscribe(EventType::MOTION_DETECTED, _tempId);
+            _eventManager.unsubscribe(EventType::MOTION_DETECTED, _motionDetectedSubscriptionId);
             break;
         default:
             break;

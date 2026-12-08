@@ -58,7 +58,7 @@ namespace Idis {
         std::map<int, Alarm> _alarms;
         Logger _logger;
 
-        int _tempId = 0;
+        int _motionDetectedSubscriptionId = 0; // 임시 사용
     public:
         void run();
         void receiveEvent(const Event& event);
