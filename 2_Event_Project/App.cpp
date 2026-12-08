@@ -1,8 +1,32 @@
+#include <chrono>
+#include <iostream>
+#include <random>
+#include <thread>
+
 #include "App.h"
 
 ////////////////////////////////////////////////////////////////
 
 using namespace Idis;
+
+/**
+@namespace unnamed
+
+익명 네임스페이스.
+충돌 방지와 캡슐화 및 내부 구현 은닉 목적.
+*/
+
+namespace {
+
+    int getRandomNumber(int from, int to)
+    {
+        static std::mt19937 gen(std::random_device{}());
+        std::uniform_int_distribution<int> dist(from, to);
+
+        return dist(gen);
+    }
+
+} // end of unnamed
 
 App::App()
     : _eventManager()
@@ -52,12 +76,46 @@ App::App()
 
 void App::run()
 {
-    receiveEvent(Idis::Event(3, Idis::EventType::MOTION_DETECTED));
-    receiveEvent(Idis::Event(4, Idis::EventType::MOTION_DETECTED));
-    receiveEvent(Idis::Event(5, Idis::EventType::MOTION_DETECTED));
+    do {
+        // int camera = 0;
+        // std::cout << "카메라 선택 : ";
+        // std::cin >> camera;
 
-    receiveEvent(Idis::Event(3, Idis::EventType::MOTION_ENDED));
-    receiveEvent(Idis::Event(5, Idis::EventType::MOTION_ENDED));
+        // int event = 0;
+        // std::cout << "이벤트 선택 : ";
+        // std::cin >> event;
+
+        // if (camera == 0 || event == 0) {
+        //     break;
+        // }
+
+        int camera = getRandomNumber(1, 8);
+        int event = getRandomNumber(1, 2);
+
+        std::cout << "카메라 : " << camera << " 이벤트 : " << event << std::endl;
+
+        switch (event) {
+        case 1:
+            _cameras.at(camera).simulateMotionDetected();
+            break;
+        case 2:
+            _cameras.at(camera).simulateMotionEnded();
+            break;
+        case 3:
+        // CONNECTED,
+        case 4:
+
+        //      DISCONNECTED,
+        case 5:
+            // VIDEO_LOSS,
+        case 6:
+            // VIDEO_RECOVERED
+        default:
+            break;
+        }
+
+        std::this_thread::sleep_for(std::chrono::seconds(3));
+    } while (true);
 }
 
 void App::receiveEvent(const Event& event)
