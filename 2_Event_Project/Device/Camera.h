@@ -8,6 +8,9 @@
 #endif
 
 #include <cstdint>
+#include <functional>
+
+#include "Event.h"
 
 ////////////////////////////////////////////////////////////////
 
@@ -45,8 +48,13 @@ namespace Idis {
         //@{
     private:
         std::int64_t _cameraId;
+        std::function<void(const Event&)> _eventCallback;
+        void notifyEvent(EventType eventType) const;
     public:
         std::int64_t getCameraId();
+        void setEventCallback(std::function<void(const Event&)> callback);
+        void simulateMotionDetected() const;
+        void simulateMotionEnded() const;
         //@}
     };
 
