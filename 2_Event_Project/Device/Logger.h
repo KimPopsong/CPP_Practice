@@ -9,6 +9,7 @@
 
 #include <fstream>
 #include <mutex>
+#include <string>
 
 #include "Event.h"
 
@@ -50,6 +51,7 @@ namespace Idis {
     public:
         void writeCameraLog(const Event& event);
         void writeAlarmLog(const Event& event, bool isTurnedOnOff);
+        void writeErrorLog(const std::string& message);
         //@}
     };
 
