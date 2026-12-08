@@ -48,7 +48,7 @@ namespace Idis {
         std::ofstream _file;
         std::mutex _loggerMutexKey;
     public:
-        void writeLog(const Event& event);
+        void writeRecordingLog(const Event& event);
         //@}
     };
 

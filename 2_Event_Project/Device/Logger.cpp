@@ -48,7 +48,7 @@ Logger::Logger()
     }
 }
 
-void Logger::writeLog(const Event& event)
+void Logger::writeRecordingLog(const Event& event)
 {
     const std::lock_guard<std::mutex> lock(_loggerMutexKey);
 

@@ -41,7 +41,7 @@ App::App()
         });
 
     _eventManager.subscribeAll([this](const Idis::Event& event) {
-        _logger.writeLog(event);
+        _logger.writeRecordingLog(event);
     });
 }
 
