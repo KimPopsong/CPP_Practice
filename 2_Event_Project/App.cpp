@@ -129,22 +129,22 @@ App::App()
 void App::run()
 {
     do {
-        // int camera = 0;
-        // std::cout << "카메라 선택 : ";
-        // std::cin >> camera;
+        int camera = 0;
+        std::cout << "카메라 선택 : ";
+        std::cin >> camera;
 
-        // int event = 0;
-        // std::cout << "이벤트 선택 : ";
-        // std::cin >> event;
+        int event = 0;
+        std::cout << "이벤트 선택 : ";
+        std::cin >> event;
 
-        // if (camera == 0 || event == 0) {
-        //     break;
-        // }
+        if (camera == 0 || event == 0) {
+            break;
+        }
 
-        int camera = getRandomNumber(1, 8);
-        int event = getRandomNumber(1, 2);
+        // int camera = getRandomNumber(1, 8);
+        // int event = getRandomNumber(1, 6);
 
-        std::cout << "카메라 : " << camera << " 이벤트 : " << event << std::endl;
+        // std::cout << "카메라 : " << camera << " 이벤트 : " << event << std::endl;
 
         switch (event) {
         case 1:
