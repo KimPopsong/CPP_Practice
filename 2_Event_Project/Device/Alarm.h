@@ -8,7 +8,9 @@
 #endif
 
 #include <cstdint>
+#include <iostream>
 #include <set>
+#include <string>
 
 #include "Event.h"
 
@@ -48,10 +50,10 @@ namespace Idis {
         //@{
     private:
         std::int64_t _alarmId;
-        std::set<EventType> _activeReasons;
+        std::set<std::string> _activeReasons;
     public:
-        void activate(EventType eventType);
-        void stop(EventType eventType);
+        void activate(std::string activeReason);
+        void stop(std::string activeReason);
         //@}
     };
 

@@ -20,24 +20,24 @@ App::App()
         EventType::MOTION_DETECTED,
         [this](const Event& event) {
             const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
-
-            // for (const auto& camera : _cameras) {
-            //     _recorder.startRecording(camera.first, eventKey);
-            // }
-
             _recorder.startRecording(event.getCameraId(), eventKey);
+
+            const auto alarm = _alarms.find(event.getCameraId());
+            if (alarm != _alarms.end()) {
+                alarm->second.activate(eventKey);
+            }
         });
 
     _eventManager.subscribe(
         EventType::MOTION_ENDED,
         [this](const Event& event) {
             const std::string eventKey = "MOTION : camera-" + std::to_string(event.getCameraId());
-
-            // for (const auto& camera : _cameras) {
-            //     _recorder.endRecording(camera.first, eventKey);
-            // }
-
             _recorder.endRecording(event.getCameraId(), eventKey);
+
+            const auto alarm = _alarms.find(event.getCameraId());
+            if (alarm != _alarms.end()) {
+                alarm->second.stop(eventKey);
+            }
         });
 
     _eventManager.subscribeAll([this](const Idis::Event& event) {
