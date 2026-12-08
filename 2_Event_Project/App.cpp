@@ -96,7 +96,7 @@ App::App()
         [this](const Event& event) {
             const std::string eventKey = "BLIND : camera-" + std::to_string(event.getCameraId());
 
-            for (auto camera : _cameras) {
+            for (const auto& camera : _cameras) {
                 _recorder.startRecording(camera.first, eventKey);
             }
 
@@ -111,7 +111,7 @@ App::App()
         [this](const Event& event) {
             const std::string eventKey = "BLIND : camera-" + std::to_string(event.getCameraId());
 
-            for (auto camera : _cameras) {
+            for (const auto& camera : _cameras) {
                 _recorder.endRecording(camera.first, eventKey);
             }
 
@@ -122,22 +122,22 @@ App::App()
         });
 
     _eventManager.subscribeAll([this](const Idis::Event& event) {
-        _logger.writeRecordingLog(event);
+        _logger.writeCameraLog(event);
     });
 }
 
 void App::run()
 {
     do {
-        int camera = 0;
+        int cameraId = 0;
         std::cout << "카메라 선택 : ";
-        std::cin >> camera;
+        std::cin >> cameraId;
 
         int event = 0;
         std::cout << "이벤트 선택 : ";
         std::cin >> event;
 
-        if (camera == 0 || event == 0) {
+        if (cameraId == 0 || event == 0) {
             break;
         }
 
@@ -148,22 +148,22 @@ void App::run()
 
         switch (event) {
         case 1:
-            _cameras.at(camera).simulateMotionDetected();
+            _cameras.at(cameraId).simulateMotionDetected();
             break;
         case 2:
-            _cameras.at(camera).simulateMotionEnded();
+            _cameras.at(cameraId).simulateMotionEnded();
             break;
         case 3:
-            _cameras.at(camera).simulateVideoLoss();
+            _cameras.at(cameraId).simulateVideoLoss();
             break;
         case 4:
-            _cameras.at(camera).simulateVideoRecovered();
+            _cameras.at(cameraId).simulateVideoRecovered();
             break;
         case 5:
-            _cameras.at(camera).simulateVideoBlind();
+            _cameras.at(cameraId).simulateVideoBlind();
             break;
         case 6:
-            _cameras.at(camera).simulateVideoUnblind();
+            _cameras.at(cameraId).simulateVideoUnblind();
             break;
         default:
             break;
