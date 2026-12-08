@@ -3,6 +3,7 @@
 #include <chrono>
 #include <ctime>
 #include <iomanip>
+#include <sstream>
 
 ////////////////////////////////////////////////////////////////
 
@@ -37,6 +38,21 @@ namespace {
         return "UNKNOWN";
     }
 
+    std::string getTimestamp(const Event& event)
+    {
+        const std::time_t timestamp = std::chrono::system_clock::to_time_t(event.getTimestamp());
+        const std::tm *localTime = std::localtime(&timestamp);
+
+        if (localTime == nullptr) {
+            return "시간 변환 실패";
+        }
+
+        std::ostringstream formatted;
+        formatted << std::put_time(localTime, "%Y-%m-%d %H:%M:%S");
+
+        return formatted.str();
+    }
+
 } // end of unnamed
 
 Logger::Logger()
@@ -48,38 +64,18 @@ Logger::Logger()
     }
 }
 
-void Logger::writeRecordingLog(const Event& event)
+void Logger::writeCameraLog(const Event& event)
 {
     const std::lock_guard<std::mutex> lock(_loggerMutexKey);
 
-    const std::time_t timestamp = std::chrono::system_clock::to_time_t(event.getTimestamp());
-    const std::tm *localTime = std::localtime(&timestamp);
-
-    if (localTime != nullptr) {
-        _file << std::put_time(localTime, "%Y-%m-%d %H:%M:%S");
-    }
-    else {
-        _file << "시간 변환 실패";
-    }
-
-    _file << " " << event.getCameraId() << "번 카메라 " << convertToEventName(event.getEventType()) << " 이벤트 발생" << std::endl;
+    _file << getTimestamp(event) << " " << event.getCameraId() << "번 카메라 " << convertToEventName(event.getEventType()) << " 이벤트 발생" << std::endl;
 }
 
 void Logger::writeAlarmLog(const Event& event, bool isTurnedOnOff)
 {
     const std::lock_guard<std::mutex> lock(_loggerMutexKey);
 
-    const std::time_t timestamp = std::chrono::system_clock::to_time_t(event.getTimestamp());
-    const std::tm *localTime = std::localtime(&timestamp);
-
-    if (localTime != nullptr) {
-        _file << std::put_time(localTime, "%Y-%m-%d %H:%M:%S");
-    }
-    else {
-        _file << "시간 변환 실패";
-    }
-
-    _file << " " << event.getCameraId() << "번 알람 " << (isTurnedOnOff ? "시작" : "종료") << std::endl;
+    _file << getTimestamp(event) << " " << event.getCameraId() << "번 알람 " << (isTurnedOnOff ? "시작" : "종료") << std::endl;
 }
 
 
