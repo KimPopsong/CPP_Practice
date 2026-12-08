@@ -1,31 +1,31 @@
 BasedOnStyle: LLVM
-IndentWidth: 4
-NamespaceIndentation: All
-FixNamespaceComments: false
-MaxEmptyLinesToKeep: 2
+IndentWidth: 4 # 들여쓰기 4칸
+NamespaceIndentation: All # 네임스페이스 본문 들여씀
+FixNamespaceComments: false # 네임스페이스 끝 주석 유지
+MaxEmptyLinesToKeep: 2 # 연속 빈 줄 최대 2줄 유지
 KeepEmptyLines:
-  AtEndOfFile: true
-AccessModifierOffset: -4
+  AtEndOfFile: true # 파일 끝 빈 줄 유지
+AccessModifierOffset: -4 # 접근 지정자를 클래스 선언과 같은 열에 둠
 EmptyLineBeforeAccessModifier: Never
 ColumnLimit: 160
 DerivePointerAlignment: false
 PointerAlignment: Left
-ReferenceAlignment: Left
-BreakConstructorInitializers: BeforeComma
-PackConstructorInitializers: Never
-BreakBeforeBraces: Custom
+ReferenceAlignment: Left # &를 타입에 붙임
+BreakConstructorInitializers: BeforeComma # 생성자 초기화 목록의 쉼표를 줄 앞에 둠
+PackConstructorInitializers: Never # 생성자 초기화 항목은 한 줄에 하나씩 둠
+BreakBeforeBraces: Custom # 중괄호 위치를 항목별로 지정
 BraceWrapping:
-  AfterCaseLabel: false
+  AfterCaseLabel: false # case와 여는 중괄호를 같은 줄에 둠
   AfterClass: true
-  AfterControlStatement: Never
-  AfterEnum: false
+  AfterControlStatement: Never # 제어문과 여는 중괄호를 같은 줄에 둠
+  AfterEnum: false # enum과 여는 중괄호를 같은 줄에 둠
   AfterExternBlock: true
-  AfterFunction: true
-  AfterNamespace: false
+  AfterFunction: true # 함수의 여는 중괄호를 다음 줄에 둠
+  AfterNamespace: false # namespace와 여는 중괄호를 같은 줄에 둠
   AfterObjCDeclaration: true
   AfterStruct: true
   AfterUnion: true
-  BeforeCatch: true
-  BeforeElse: true # 조건문은 붙여쓰기
-  BeforeLambdaBody: false
+  BeforeCatch: true # catch를 닫는 중괄호 바로 다음 줄에 둠
+  BeforeElse: true # else를 닫는 중괄호 바로 다음 줄에 둠
+  BeforeLambdaBody: false # 람다의 여는 중괄호를 같은 줄에 둠
 AllowShortFunctionsOnASingleLine: None
