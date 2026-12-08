@@ -1,3 +1,6 @@
+#include <exception>
+#include <iostream>
+
 #include "EventManager.h"
 
 ////////////////////////////////////////////////////////////////
@@ -46,17 +49,32 @@ void EventManager::unsubscribeAll(int subscriptionId)
 void EventManager::emit(const Event& event)
 {
     for (const auto& subscription : _allCallbacks) {
-        subscription.second(event);
+        try {
+            subscription.second(event);
+        }
+        catch (const std::exception& e) {
+            std::cout << "Callback 함수 호출 실패" << std::endl;
+        }
+        catch (...) {
+            std::cout << "Callback 함수 호출 실패. 알 수 없는 예외" << std::endl;
+        }
     }
 
     const auto eventCallbacks = _callbacks.find(event.getEventType());
-
     if (eventCallbacks == _callbacks.end()) {
         return;
     }
 
     for (const std::pair<const int, std::function<void(const Event&)>>& callbacks : eventCallbacks->second) {
-        callbacks.second(event);
+        try {
+            callbacks.second(event);
+        }
+        catch (const std::exception& e) {
+            std::cout << "Callback 함수 호출 실패" << std::endl;
+        }
+        catch (...) {
+            std::cout << "Callback 함수 호출 실패. 알 수 없는 예외" << std::endl;
+        }
     }
 }
 
