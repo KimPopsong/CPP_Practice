@@ -148,13 +148,6 @@ void App::run()
             break;
         }
 
-        // int camera = getRandomNumber(1, 8);
-        // int event = getRandomNumber(1, 6);
-
-        // std::cout << "카메라 : " << camera << " 이벤트 : " << event << std::endl;
-
-        // TODO 스레드 여러 개 -> 각 스레드 별 랜덤 카메라에 이벤트 생성 -> N초 후 이벤트 종료
-
         switch (event) {
         case 1:
             _cameras.at(cameraId).simulateMotionDetected();
@@ -202,10 +195,11 @@ void App::runRandom()
         int cameraId = getRandomNumber(1, 8);
         int event = getRandomNumber(1, 3);
 
-        std::cout << "카메라 : " << cameraId << " 이벤트 : " << event << std::endl;
+        std::cout << "카메라 : ," << cameraId;
 
         switch (event) {
         case 1:
+            std::cout << " 이벤트 : " << "MOTION_DETECTED" << std::endl;
             std::thread([this, cameraId]() {
                 _cameras.at(cameraId).simulateMotionDetected();
                 std::this_thread::sleep_for(std::chrono::seconds(5));
@@ -214,6 +208,7 @@ void App::runRandom()
             break;
         case 2:
             std::thread([this, cameraId]() {
+                std::cout << " 이벤트 : " << "VIDEO_LOSS" << std::endl;
                 _cameras.at(cameraId).simulateVideoLoss();
                 std::this_thread::sleep_for(std::chrono::seconds(5));
                 _cameras.at(cameraId).simulateVideoRecovered();
@@ -221,6 +216,7 @@ void App::runRandom()
             break;
         case 3:
             std::thread([this, cameraId]() {
+                std::cout << " 이벤트 : " << "VIDEO_BLIND" << std::endl;
                 _cameras.at(cameraId).simulateVideoBlind();
                 std::this_thread::sleep_for(std::chrono::seconds(5));
                 _cameras.at(cameraId).simulateVideoUnblind();
@@ -230,7 +226,7 @@ void App::runRandom()
             break;
         }
 
-        std::this_thread::sleep_for(std::chrono::seconds(1));
+        std::this_thread::sleep_for(std::chrono::seconds(3));
     } while (true);
 }
 
