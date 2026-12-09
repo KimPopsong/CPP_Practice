@@ -29,3 +29,4 @@ BraceWrapping:
   BeforeElse: true # else를 닫는 중괄호 바로 다음 줄에 둠
   BeforeLambdaBody: false # 람다의 여는 중괄호를 같은 줄에 둠
 AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: None # 람다 본문을 여러 줄로 펼침

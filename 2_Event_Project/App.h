@@ -60,7 +60,7 @@ namespace Idis {
         Logger _logger;
         DirectEventHandler _directEventHander;
 
-        int _isDirect = false;
+        int _isDirect = false;                 // 임시 사용
         int _motionDetectedSubscriptionId = 0; // 임시 사용
     public:
         void run();

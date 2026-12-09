@@ -40,7 +40,9 @@ App::App()
         auto camera = _cameras.try_emplace(i, i).first;
         _alarms.try_emplace(i, i);
 
-        camera->second.setEventCallback([this](const Event& event) { receiveEvent(event); });
+        camera->second.setEventCallback([this](const Event& event) {
+            receiveEvent(event);
+        });
     }
 
     _eventManager.subscribe(EventType::MOTION_DETECTED, [this](const Event& event) {
@@ -114,7 +116,9 @@ App::App()
         }
     });
 
-    _eventManager.subscribeAll([this](const Idis::Event& event) { _logger.writeCameraLog(event); });
+    _eventManager.subscribeAll([this](const Idis::Event& event) {
+        _logger.writeCameraLog(event);
+    });
 }
 
 void App::run()
