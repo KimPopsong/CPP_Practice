@@ -198,10 +198,6 @@ void App::receiveEvent(const Event& event)
 
 void App::runRandom()
 {
-    std::cout << "직접 호출 여부 선택" << std::endl;
-    std::cout << "1 : 직접 호출 / 2 : 콜백 호출 / 선택 : ";
-    std::cin >> _isDirect;
-
     do {
         int cameraId = getRandomNumber(1, 8);
         int event = getRandomNumber(1, 3);
