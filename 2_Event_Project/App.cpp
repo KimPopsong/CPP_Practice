@@ -1,6 +1,7 @@
 #include <chrono>
 #include <iostream>
 #include <random>
+#include <stdexcept>
 #include <thread>
 
 #include "App.h"
@@ -154,24 +155,30 @@ void App::run()
 
         switch (event) {
         case 1:
-            _cameras.at(cameraId).simulateMotionDetected();
+            std::cout << " 이벤트 : " << "MOTION_DETECTED" << std::endl;
+            std::thread([this, cameraId]() {
+                _cameras.at(cameraId).simulateMotionDetected();
+                std::this_thread::sleep_for(std::chrono::seconds(5));
+                _cameras.at(cameraId).simulateMotionEnded();
+            }).detach();
             break;
         case 2:
-            _cameras.at(cameraId).simulateMotionEnded();
+            std::thread([this, cameraId]() {
+                std::cout << " 이벤트 : " << "VIDEO_LOSS" << std::endl;
+                _cameras.at(cameraId).simulateVideoLoss();
+                std::this_thread::sleep_for(std::chrono::seconds(5));
+                _cameras.at(cameraId).simulateVideoRecovered();
+            }).detach();
             break;
         case 3:
-            _cameras.at(cameraId).simulateVideoLoss();
+            std::thread([this, cameraId]() {
+                std::cout << " 이벤트 : " << "VIDEO_BLIND" << std::endl;
+                _cameras.at(cameraId).simulateVideoBlind();
+                std::this_thread::sleep_for(std::chrono::seconds(5));
+                _cameras.at(cameraId).simulateVideoUnblind();
+            }).detach();
             break;
         case 4:
-            _cameras.at(cameraId).simulateVideoRecovered();
-            break;
-        case 5:
-            _cameras.at(cameraId).simulateVideoBlind();
-            break;
-        case 6:
-            _cameras.at(cameraId).simulateVideoUnblind();
-            break;
-        case 7:
             std::cout << "모션 이벤트 알람 구독 해제" << std::endl;
             _eventManager.unsubscribe(EventType::MOTION_DETECTED, _motionDetectedSubscriptionId);
             break;
