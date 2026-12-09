@@ -65,6 +65,8 @@ namespace Idis {
     public:
         void run();
         void receiveEvent(const Event& event);
+
+        void runRandom(); // 임시 사용
         //@}
     };
 

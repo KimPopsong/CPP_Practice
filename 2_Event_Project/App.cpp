@@ -121,6 +121,16 @@ App::App()
 
 void App::run()
 {
+    bool isRandom;
+    std::cout << "Random 이벤트 여부 : ";
+    std::cin >> isRandom;
+
+    if (isRandom) {
+        runRandom();
+
+        return;
+    }
+
     std::cout << "직접 호출 여부 선택" << std::endl;
     std::cout << "1 : 직접 호출 / 2 : 콜백 호출 / 선택 : ";
     std::cin >> _isDirect;
@@ -186,6 +196,47 @@ void App::receiveEvent(const Event& event)
     }
 }
 
+void App::runRandom()
+{
+    std::cout << "직접 호출 여부 선택" << std::endl;
+    std::cout << "1 : 직접 호출 / 2 : 콜백 호출 / 선택 : ";
+    std::cin >> _isDirect;
+
+    do {
+        int cameraId = getRandomNumber(1, 8);
+        int event = getRandomNumber(1, 3);
+
+        std::cout << "카메라 : " << cameraId << " 이벤트 : " << event << std::endl;
+
+        switch (event) {
+        case 1:
+            std::thread([this, cameraId]() {
+                _cameras.at(cameraId).simulateMotionDetected();
+                std::this_thread::sleep_for(std::chrono::seconds(5));
+                _cameras.at(cameraId).simulateMotionEnded();
+            }).detach();
+            break;
+        case 2:
+            std::thread([this, cameraId]() {
+                _cameras.at(cameraId).simulateVideoLoss();
+                std::this_thread::sleep_for(std::chrono::seconds(5));
+                _cameras.at(cameraId).simulateVideoRecovered();
+            }).detach();
+            break;
+        case 3:
+            std::thread([this, cameraId]() {
+                _cameras.at(cameraId).simulateVideoBlind();
+                std::this_thread::sleep_for(std::chrono::seconds(5));
+                _cameras.at(cameraId).simulateVideoUnblind();
+            }).detach();
+            break;
+        default:
+            break;
+        }
+
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+    } while (true);
+}
 
 // <EOF>
 
