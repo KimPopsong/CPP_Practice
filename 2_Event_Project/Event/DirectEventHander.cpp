@@ -21,7 +21,8 @@ void DirectEventHandler::handleEvent(const Event& event)
     switch (event.getEventType()) {
     case EventType::MOTION_DETECTED: {
         const std::string eventKey = "MOTION : camera-" + std::to_string(cameraId);
-        _recorder.startRecording(cameraId, eventKey);
+        _recorder.startMotionRecording(cameraId); // 직접 호출
+
         const auto alarm = _alarms.find(cameraId);
         if (alarm != _alarms.end() && alarm->second.activate(eventKey)) {
             _logger.writeAlarmLog(event, true);
@@ -30,7 +31,7 @@ void DirectEventHandler::handleEvent(const Event& event)
     }
     case EventType::MOTION_ENDED: {
         const std::string eventKey = "MOTION : camera-" + std::to_string(cameraId);
-        _recorder.endRecording(cameraId, eventKey);
+        _recorder.endMotionRecording(cameraId); // 직접 호출
 
         const auto alarm = _alarms.find(cameraId);
         if (alarm != _alarms.end() && alarm->second.stop(eventKey)) {

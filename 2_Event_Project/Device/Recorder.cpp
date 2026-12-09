@@ -37,6 +37,18 @@ void Recorder::endRecording(std::int64_t cameraId, std::string recordReason)
     }
 }
 
+void Recorder::startMotionRecording(std::int64_t cameraId)
+{
+    const std::string eventKey = "MOTION : camera-" + std::to_string(cameraId);
+    startRecording(cameraId, eventKey);
+}
+
+void Recorder::endMotionRecording(std::int64_t cameraId)
+{
+    const std::string eventKey = "MOTION : camera-" + std::to_string(cameraId);
+    endRecording(cameraId, eventKey);
+}
+
 
 // <EOF>
 

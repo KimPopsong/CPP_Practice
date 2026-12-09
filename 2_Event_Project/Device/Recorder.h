@@ -49,6 +49,8 @@ namespace Idis {
     public:
         void startRecording(std::int64_t cameraId, std::string recordReason);
         void endRecording(std::int64_t cameraId, std::string recordReason);
+        void startMotionRecording(std::int64_t cameraId);
+        void endMotionRecording(std::int64_t cameraId);
         //@}
     };
 
