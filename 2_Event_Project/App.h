@@ -57,13 +57,13 @@ namespace Idis {
         Logger _logger;
         EventManager _eventManager;
         DirectEventHandler _directEventHander;
-
+        void registerDevices(int deviceNumber);
+        void registerCallbacks();
         int _isDirect = false;                 // 시연용 임시 코드
         int _motionDetectedSubscriptionId = 0; // 시연용 임시 코드
     public:
         void run();
         void receiveEvent(const Event& event);
-
         void runRandom(); // 시연용 임시 코드
         //@}
     };

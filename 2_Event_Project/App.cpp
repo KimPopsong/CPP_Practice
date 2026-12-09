@@ -36,8 +36,16 @@ App::App()
     , _logger()
     , _eventManager(_logger)
     , _directEventHander(_recorder, _cameras, _alarms, _logger)
+    , _isDirect()
+    , _motionDetectedSubscriptionId()
 {
-    for (int i = 1; i <= 8; i++) {
+    registerDevices(8);
+    registerCallbacks();
+}
+
+void App::registerDevices(int deviceNumber)
+{
+    for (int i = 1; i <= deviceNumber; i++) {
         auto camera = _cameras.try_emplace(i, i).first;
         _alarms.try_emplace(i, i);
 
@@ -45,7 +53,10 @@ App::App()
             receiveEvent(event);
         });
     }
+}
 
+void App::registerCallbacks()
+{
     _eventManager.subscribe(EventType::MOTION_DETECTED, [this](const Event& event) {
         if (event.getCameraId() == 1) {
             throw std::runtime_error("1번 카메라 오류 발생");

@@ -61,21 +61,6 @@ void EventManager::emit(const Event& event)
         }
     }
 
-    // try { // try-catch 비교
-    //     for (const auto& subscription : _allCallbacks) {
-    //         subscription.second(event);
-    //     }
-    // }
-    // catch (const std::exception& e) {
-    //     std::cerr << e.what() << '\n';
-    // }
-    // catch (const std::exception& e) {
-    //     _logger.writeErrorLog(e.what());
-    // }
-    // catch (...) {
-    //     _logger.writeErrorLog("알 수 없는 오류");
-    // }
-
     const auto eventCallbacks = _callbacks.find(event.getEventType());
     if (eventCallbacks == _callbacks.end()) {
         return;
