@@ -58,13 +58,13 @@ namespace Idis {
         EventManager _eventManager;
         DirectEventHandler _directEventHander;
 
-        int _isDirect = false;                 // 임시 사용
-        int _motionDetectedSubscriptionId = 0; // 임시 사용
+        int _isDirect = false;                 // 시연용 임시 코드
+        int _motionDetectedSubscriptionId = 0; // 시연용 임시 코드
     public:
         void run();
         void receiveEvent(const Event& event);
 
-        void runRandom(); // 임시 사용
+        void runRandom(); // 시연용 임시 코드
         //@}
     };
 
