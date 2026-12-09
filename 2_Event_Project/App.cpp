@@ -29,11 +29,11 @@ namespace {
 } // end of unnamed
 
 App::App()
-    : _eventManager()
-    , _cameras()
+    : _cameras()
     , _recorder()
     , _alarms()
     , _logger()
+    , _eventManager(_logger)
     , _directEventHander(_recorder, _cameras, _alarms, _logger)
 {
     for (int i = 1; i <= 8; i++) {
@@ -46,6 +46,10 @@ App::App()
     }
 
     _eventManager.subscribe(EventType::MOTION_DETECTED, [this](const Event& event) {
+        if (event.getCameraId() == 1) {
+            throw std::runtime_error("1번 카메라 오류 발생");
+        }
+
         _recorder.startMotionRecording(event.getCameraId());
     });
 

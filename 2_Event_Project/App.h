@@ -8,8 +8,6 @@
 #endif
 
 #include <map>
-#include <thread>
-#include <vector>
 
 #include "Alarm.h"
 #include "Camera.h"
@@ -53,11 +51,11 @@ namespace Idis {
         */
         //@{
     private:
-        EventManager _eventManager;
         std::map<int, Camera> _cameras;
         Recorder _recorder;
         std::map<int, Alarm> _alarms;
         Logger _logger;
+        EventManager _eventManager;
         DirectEventHandler _directEventHander;
 
         int _isDirect = false;                 // 임시 사용

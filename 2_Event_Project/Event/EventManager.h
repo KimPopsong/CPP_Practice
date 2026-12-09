@@ -11,6 +11,7 @@
 #include <map>
 
 #include "Event.h"
+#include "Logger.h"
 
 ////////////////////////////////////////////////////////////////
 
@@ -30,10 +31,7 @@ namespace Idis {
          */
         //@{
     public:
-        /**
-         기본 생성자.
-         */
-        EventManager();
+        EventManager(Logger& logger);
 
         /**
          소멸자.
@@ -47,6 +45,7 @@ namespace Idis {
         //@{
     private:
         int _nextSubscriptionId = 0;
+        Logger& _logger;
         std::map<EventType, std::map<int, std::function<void(const Event&)>>> _callbacks;
         std::map<int, std::function<void(const Event&)>> _allCallbacks;
     public:

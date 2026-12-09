@@ -7,8 +7,9 @@
 
 using namespace Idis;
 
-EventManager::EventManager()
+EventManager::EventManager(Logger& logger)
     : _nextSubscriptionId(1)
+    , _logger(logger)
     , _callbacks()
     , _allCallbacks()
 {
@@ -53,10 +54,10 @@ void EventManager::emit(const Event& event)
             subscription.second(event);
         }
         catch (const std::exception& e) {
-            std::cout << "Callback 함수 호출 실패" << std::endl;
+            _logger.writeErrorLog(e.what());
         }
         catch (...) {
-            std::cout << "Callback 함수 호출 실패. 알 수 없는 예외" << std::endl;
+            _logger.writeErrorLog("알 수 없는 오류");
         }
     }
 
@@ -70,10 +71,10 @@ void EventManager::emit(const Event& event)
             callbacks.second(event);
         }
         catch (const std::exception& e) {
-            std::cout << "Callback 함수 호출 실패" << std::endl;
+            _logger.writeErrorLog(e.what());
         }
         catch (...) {
-            std::cout << "Callback 함수 호출 실패. 알 수 없는 예외" << std::endl;
+            _logger.writeErrorLog("알 수 없는 오류");
         }
     }
 }
