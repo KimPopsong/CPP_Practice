@@ -178,8 +178,6 @@ void App::run()
         default:
             break;
         }
-
-        std::this_thread::sleep_for(std::chrono::seconds(3));
     } while (true);
 }
 
@@ -199,7 +197,7 @@ void App::runRandom()
         int cameraId = getRandomNumber(1, 8);
         int event = getRandomNumber(1, 3);
 
-        std::cout << "카메라 : ," << cameraId;
+        std::cout << "카메라 : " << cameraId;
 
         switch (event) {
         case 1:
