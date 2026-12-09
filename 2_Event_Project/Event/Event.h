@@ -20,16 +20,18 @@
 
 namespace Idis {
 
-    /**
-    @name 전방 선언 (Forward Declaration).
-    */
-    //@{
-    enum class EventType;
-    //@}
+    enum class EventType {
+        MOTION_DETECTED,
+        MOTION_ENDED,
+        VIDEO_LOSS,
+        VIDEO_RECOVERED,
+        VIDEO_BLIND,
+        VIDEO_UNBLIND
+    };
 
     class Event
     {
-
+    public:
         /**
         @name 생성 및 소멸.
         */
@@ -63,14 +65,6 @@ namespace Idis {
         //@}
     };
 
-    enum class EventType {
-        MOTION_DETECTED,
-        MOTION_ENDED,
-        VIDEO_LOSS,
-        VIDEO_RECOVERED,
-        VIDEO_BLIND,
-        VIDEO_UNBLIND
-    };
 
 } // end of Idis
 
