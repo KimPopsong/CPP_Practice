@@ -35,7 +35,7 @@ App::App()
     , _alarms()
     , _logger()
     , _eventManager(_logger)
-    , _directEventHander(_recorder, _cameras, _alarms, _logger)
+    , _directEventManager(_recorder, _cameras, _alarms, _logger)
     , _isDirect()
     , _motionDetectedSubscriptionId()
 {
@@ -202,7 +202,7 @@ void App::run()
 void App::receiveEvent(const Event& event)
 {
     if (_isDirect == 1) {
-        _directEventHander.handleEvent(event); // 직접 호출
+        _directEventManager.handleEvent(event); // 직접 호출
     }
     else {
         _eventManager.emit(event); // 콜백

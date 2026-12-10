@@ -1,5 +1,5 @@
-#ifndef _DIRECT_EVENT_HANDLER_H
-#define _DIRECT_EVENT_HANDLER_H
+#ifndef DIRECT_EVENT_MANAGER_H
+#define DIRECT_EVENT_MANAGER_H
 ////////////////////////////////////////////////////////////////
 
 // MS compatible compilers support #pragma once.
@@ -23,7 +23,7 @@
 
 namespace Idis {
 
-    class DirectEventHandler
+    class DirectEventManager
     {
 
         /**
@@ -34,14 +34,14 @@ namespace Idis {
         /**
          기본 생성자.
          */
-        DirectEventHandler() = delete;
+        DirectEventManager() = delete;
 
-        DirectEventHandler(Recorder& recorder, std::map<int, Camera>& cameras, std::map<int, Alarm>& alarms, Logger& logger);
+        DirectEventManager(Recorder& recorder, std::map<int, Camera>& cameras, std::map<int, Alarm>& alarms, Logger& logger);
 
         /**
          소멸자.
          */
-        virtual ~DirectEventHandler() = default;
+        virtual ~DirectEventManager() = default;
         //@}
 
         /**
@@ -60,7 +60,7 @@ namespace Idis {
 } // end of Idis
 
 ////////////////////////////////////////////////////////////////
-#endif // _DIRECT_EVENT_HANDLER_H
+#endif // DIRECT_EVENT_MANAGER_H
 
 
 // <EOF>

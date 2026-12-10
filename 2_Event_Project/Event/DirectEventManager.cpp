@@ -1,10 +1,10 @@
-#include "DirectEventHander.h"
+#include "DirectEventManager.h"
 
 ////////////////////////////////////////////////////////////////
 
 using namespace Idis;
 
-DirectEventHandler::DirectEventHandler(Recorder& recorder, std::map<int, Camera>& cameras, std::map<int, Alarm>& alarms, Logger& logger)
+DirectEventManager::DirectEventManager(Recorder& recorder, std::map<int, Camera>& cameras, std::map<int, Alarm>& alarms, Logger& logger)
     : _recorder(recorder)
     , _cameras(cameras)
     , _alarms(alarms)
@@ -12,7 +12,7 @@ DirectEventHandler::DirectEventHandler(Recorder& recorder, std::map<int, Camera>
 {
 }
 
-void DirectEventHandler::handleEvent(const Event& event)
+void DirectEventManager::handleEvent(const Event& event)
 {
     _logger.writeCameraLog(event);
 

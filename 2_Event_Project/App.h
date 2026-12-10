@@ -11,7 +11,7 @@
 
 #include "Alarm.h"
 #include "Camera.h"
-#include "DirectEventHander.h"
+#include "DirectEventManager.h"
 #include "Event.h"
 #include "EventManager.h"
 #include "Logger.h"
@@ -56,7 +56,7 @@ namespace Idis {
         std::map<int, Alarm> _alarms;
         Logger _logger;
         EventManager _eventManager;
-        DirectEventHandler _directEventHander;
+        DirectEventManager _directEventManager;
         void registerDevices(int deviceNumber);
         void registerCallbacks();
         int _isDirect = false;                 // 시연용 임시 코드
