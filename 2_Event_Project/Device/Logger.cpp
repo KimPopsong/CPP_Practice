@@ -43,7 +43,7 @@ namespace {
         const std::time_t timestamp = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
         const std::tm* localTime = std::localtime(&timestamp);
 
-        if (localTime == nullptr) {
+        if (nullptr == localTime) {
             return "시간 변환 실패";
         }
 
@@ -58,7 +58,7 @@ namespace {
         const std::time_t timestamp = std::chrono::system_clock::to_time_t(event.getTimestamp());
         const std::tm* localTime = std::localtime(&timestamp);
 
-        if (localTime == nullptr) {
+        if (nullptr == localTime) {
             return "시간 변환 실패";
         }
 
@@ -99,6 +99,7 @@ void Logger::writeErrorLog(const std::string& message)
 
     _file << getTimestamp() << " [ERROR] : " << message << std::endl;
 }
+
 
 // <EOF>
 
